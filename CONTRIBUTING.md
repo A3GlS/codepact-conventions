@@ -4,9 +4,13 @@ Node.js 20 and a clone. No install step.
 
 ```bash
 npm test
+npm run lint           # JavaScript/JSON and merge-marker checks; requires Python 3
+npm run security       # audits the committed lockfile
 npm run check:valid
 npm run check:invalid
 ```
+
+CI has seven checks: unit tests on Node 20 and 22 across Linux, Windows and macOS, plus one lint, security, schema and example-check job. Fork pull requests use a credential-free `pull_request_target` workflow: it downloads the public source archive, grants no GitHub token permissions, uses no secrets or caches, and runs only on GitHub-hosted runners.
 
 ## Changing the spec
 
