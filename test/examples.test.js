@@ -1,6 +1,7 @@
 const test = require("node:test")
 const assert = require("node:assert/strict")
-const { readFileSync } = require("node:fs")
+const { mkdtempSync, readFileSync, rmSync, writeFileSync } = require("node:fs")
+const { tmpdir } = require("node:os")
 const { join } = require("node:path")
 const { spawnSync } = require("node:child_process")
 
@@ -76,9 +77,27 @@ function readExample(name) {
 	return { file, parsed: JSON.parse(readFileSync(file, "utf8")) }
 }
 
-function runValidator(args) {
-	return spawnSync(process.execPath, [cli, ...args], { cwd: root, encoding: "utf8" })
+function runValidator(args, cwd = root) {
+	return spawnSync(process.execPath, [cli, ...args], { cwd, encoding: "utf8" })
 }
+
+test("--init writes a config that satisfies the committed schema", () => {
+	const dir = mkdtempSync(join(tmpdir(), "codepact-conv-schema-"))
+	try {
+		writeFileSync(
+			join(dir, "token.rs"),
+			"#[contracterror]\npub enum TokenError { NotInit = 100 }\n",
+		)
+		const result = runValidator(["--init", "."], dir)
+		assert.equal(result.status, 0, result.stderr)
+
+		const config = JSON.parse(readFileSync(join(dir, "codepact.config.json"), "utf8"))
+		assert.deepEqual(validateAgainstLocalSchema(config), [])
+		assert.ok(Object.hasOwn(config.ranges, "TokenError"))
+	} finally {
+		rmSync(dir, { recursive: true, force: true })
+	}
+})
 
 test("valid example satisfies schema and passes strict allocation checks", () => {
 	const { file, parsed } = readExample("valid.codepact.config.json")
