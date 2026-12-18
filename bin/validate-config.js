@@ -63,7 +63,7 @@ function starterRanges(names, start = 100) {
 	let low = start
 	for (const name of names) {
 		ranges[name] = [low, low + 99]
-		low += 110
+		low += 100
 	}
 	return ranges
 }
