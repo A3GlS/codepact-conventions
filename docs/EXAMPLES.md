@@ -55,12 +55,8 @@ the origin of a code from its magnitude alone.
 
 ## Migrating an existing workspace
 
-1. Run `node bin/validate-config.js --init contracts/` to get a draft.
-2. Move any block that starts below 100.
-3. Merge or rename enums that share a block.
-4. Add gaps where blocks touch.
-5. Commit the config and run the validator with `--strict`.
-6. Add `codepact-core` and `codepact-action` to CI.
+See [MIGRATION.md](MIGRATION.md) for the full step-by-step guide, from a
+workspace with no config to a green CI run.
 
 Do not renumber a code that has shipped to a public network. If the existing
 numbers cannot be changed, record them as they are and use a reviewed baseline

@@ -21,7 +21,10 @@ caught by luck.
 - **[schema/validate-output.schema.json](schema/validate-output.schema.json)**:
   JSON Schema for the validator's `--json` output.
 - **`bin/validate-config.js`**: checks the things a schema cannot express.
-- **`docs/EXAMPLES.md`**: worked allocations for common workspace shapes.
+- **[docs/EXAMPLES.md](docs/EXAMPLES.md)**: worked allocations for common
+  workspace shapes.
+- **[docs/MIGRATION.md](docs/MIGRATION.md)**: step-by-step adoption for an
+  existing workspace, from no config to a green CI run.
 
 ## Why a separate repository
 
